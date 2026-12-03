@@ -260,6 +260,11 @@
           </div>
         </div>
         <form class="contact-form" action="{{ url_for('contact') }}" method="post">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, msg in messages %}
+              <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+          {% endwith %}
           <div class="form-row">
             <input name="name" type="text" placeholder="Your name" required/>
             <input name="email" type="email" placeholder="Your email" required/>

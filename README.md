@@ -159,6 +159,25 @@ Operasi yang tersedia: **Create** (Tambah), **Read** (tampil di situs & dasbor),
 
 File `render.yaml` (opsional) mempercepat konfigurasi Blueprint.
 
+### Catatan penting: SQLite di Render
+
+File system pada service Render bersifat sementara: isi file hilang saat
+deploy/restart (dan service free turun setelah 15 menit tidak aktif). Karena
+aplikasi memakai SQLite, data yang sudah diubah di dasbor (proyek, skill, pesan
+kontak) akan kembali ke data awal saat instance restart atau redeploy. Aplikasi
+otomatis membuat dan mengisi ulang database saat pertama kali diakses, jadi situs
+tetap tampil normal.
+
+Bila kamu butuh data yang benar-benar tetap, ada dua opsi:
+
+1. **Render Disk** (instance berbayar): tambah disk di path `/var/data`, lalu
+   set environment variable `DATABASE_URL=/var/data/portfolio.db`.
+2. **Pindah ke PostgreSQL** (mis. Neon atau Supabase) dengan mengubah
+   `models.py` ke driver `psycopg`.
+
+Selain itu, service free akan "tidur" setelah 15 menit tidak ada akses, jadi
+kunjungan pertama setelah itu butuh waktu beberapa detik untuk hidup lagi.
+
 ---
 
 ## 7. Catatan Keamanan

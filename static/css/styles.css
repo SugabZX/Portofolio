@@ -1340,3 +1340,22 @@ footer .container{
     grid-template-columns:1fr;
   }
 }
+
+.flash{
+  padding:12px 16px;
+  border-radius:10px;
+  margin:0 0 16px;
+  font-size:14px;
+  line-height:1.5;
+  border:1px solid transparent;
+}
+.flash.success{
+  background:#e7f7ec;
+  border-color:#b7e2c2;
+  color:#14532d;
+}
+.flash.error{
+  background:#fdecec;
+  border-color:#f3b9b9;
+  color:#7f1d1d;
+}
