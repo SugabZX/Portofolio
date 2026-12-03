@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0a0a0c"/>
+<title>Edit Profil — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"/>
+<style>
+  body{padding:32px 20px 80px}
+  .form-wrap{max-width:720px;margin:0 auto}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .form-card h1{font-family:var(--font-heading);font-size:22px;margin:0 0 4px;color:var(--ink)}
+  .form-card .sub{font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin:0 0 22px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0d12;color:var(--ink);font-family:var(--font-sans);font-size:15px}
+  .field textarea{resize:vertical;min-height:90px}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .flash{margin-bottom:14px;padding:10px 14px;border-radius:10px;font-size:14px}
+  .flash.error{background:rgba(255,68,68,.12);border:1px solid rgba(255,68,68,.4);color:#ff8a8a}
+  .flash.success{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.35);color:#7dffb8}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);text-decoration:none;display:inline-block}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--primary)}
+  .form-actions{display:flex;gap:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="form-wrap">
+  <div class="form-card">
+    <p class="sub">// Profil</p>
+    <h1>Edit Profil</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      <div class="grid2">
+        <div class="field"><label>Nama Lengkap</label><input name="name" value="{{ profile.name }}" required/></div>
+        <div class="field"><label>Headline</label><input name="headline" value="{{ profile.headline }}" required/></div>
+      </div>
+      <div class="field"><label>Role / Judul</label><input name="role" value="{{ profile.role or '' }}"/></div>
+      <div class="field"><label>Bio (hero)</label><textarea name="bio">{{ profile.bio or '' }}</textarea></div>
+      <div class="grid2">
+        <div class="field"><label>Email</label><input name="email" type="email" value="{{ profile.email or '' }}" required/></div>
+        <div class="field"><label>Telepon</label><input name="phone" value="{{ profile.phone or '' }}"/></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Lokasi</label><input name="location" value="{{ profile.location or '' }}"/></div>
+        <div class="field"><label>Nama File Foto</label><input name="photo" value="{{ profile.photo or '' }}"/></div>
+      </div>
+      <div class="field"><label>Judul About</label><input name="about_title" value="{{ profile.about_title or '' }}" required/></div>
+      <div class="field"><label>Teks About</label><textarea name="about_bio">{{ profile.about_bio or '' }}</textarea></div>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">Simpan Profil</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin') }}">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

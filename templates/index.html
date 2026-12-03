@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0a0a0c"/>
+<title>{{ profile.name }} — Portfolio</title>
+<meta name="description" content="Portofolio {{ profile.headline }} di {{ profile.location }}."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Inter, sans-serif' font-size='12' font-weight='700' fill='%23357471'%3EBAL%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"/>
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">BAL</span>
+      <span class="logo-name">{{ profile.name }}</span>
+    </a>
+    <nav class="nav">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><button class="btn-nav btn-login js-login-open" type="button">Login</button></li>
+        <li><a class="btn-nav" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="btn-login-mobile js-login-open" type="button">Login</button>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Home / Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">{{ profile.headline }}</p>
+        <h1>{{ profile.name }}</h1>
+        <p class="role">{{ profile.role }}</p>
+        <p class="bio">{{ profile.bio }}</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:{{ profile.email }}"><span class="icon">✉</span> Email me</a>
+          <a class="btn btn-outline" href="tel:{{ profile.phone }}"><span class="icon">☏</span> {{ profile.phone }}</a>
+        </div>
+        <div class="hero-label">
+          <span class="dot"></span>
+          <span>{{ profile.location }}</span>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="{{ url_for('static', filename=profile.photo) }}" alt="{{ profile.name }}" class="hero-img"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-hero">
+        <div class="about-photo">
+          <img src="{{ url_for('static', filename='images/about.jpg') }}" alt="{{ profile.name }}"/>
+        </div>
+        <div class="about-intro">
+          <span class="about-eyebrow">About</span>
+          <h2 class="about-title">{{ profile.about_title }}</h2>
+          <p class="bio">{{ profile.about_bio }}</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-cards">
+          {% for card in about_cards %}
+          <div class="about-card">
+            <span class="card-icon">{{ card.icon }}</span>
+            <div>
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="about-figure">
+          {% for s in stats %}
+          <div class="stat-card">
+            <span class="stat-num">{{ s.value }}</span>
+            <span class="stat-label">{{ s.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="section section-alt">
+    <div class="container">
+      <div class="section-head"><span class="section-dot"></span>
+        <div class="section-title">
+          <h2>Portfolio</h2>
+          <p class="section-lead">Homemade projects to become the best</p>
+        </div>
+      </div>
+      <div class="portfolio-grid">
+        {% for p in projects %}
+        <article class="project-card">
+          <div class="p-frame">
+            {% if p.image %}
+            <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.title }}" class="project-img"/>
+            {% endif %}
+            <div class="p-bg"></div>
+            <div class="p-frame-inner">
+              <div class="p-body">
+                <div class="p-top">
+                  <span class="tag">{{ p.tag }}</span>
+                  <span class="p-year">{{ p.year }}</span>
+                </div>
+                <h4>{{ p.title }}</h4>
+                <p>{{ p.description }}</p>
+              </div>
+              <div class="p-footer">
+                <span class="p-footer-label">{{ p.label }}</span>
+                <span class="p-footer-badge">{{ p.badge }}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head"><span class="section-dot"></span>
+        <div class="section-title">
+          <h2>Services</h2>
+          <p class="section-lead">One of my finest specialties</p>
+        </div>
+      </div>
+      <div class="services-grid">
+        {% for s in services %}
+        <div class="service-card">
+          <span class="service-icon">{{ s.icon }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-head"><span class="section-dot"></span>
+        <div class="section-title">
+          <h2>Skills</h2>
+          <p class="section-lead">Mastering skills that are beyond legal</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        {% for sk in skills %}
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-name">{{ sk.name }}</span>
+            <span class="skill-percent">{{ sk.percent }}%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width:{{ sk.percent }}%"></div></div>
+          <span class="skill-level">{{ sk.level }}{% if sk.years %} · {{ sk.years }}{% endif %}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section id="experiences" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-dot"></span>
+        <div class="section-title">
+          <h2>Experiences</h2>
+          <p class="section-lead">Let me tell you about my background</p>
+        </div>
+      </div>
+      <div class="exp-grid">
+        {% set type_labels = {'work': 'Work Experience', 'education': 'Education', 'course': 'Courses'} %}
+        {% for e in experiences %}
+        <div class="exp-card">
+          <div class="exp-head">
+            <span class="exp-type">{{ type_labels.get(e.type, e.type) }}</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-date-tag">{{ e.year }}</div>
+            <h3 class="exp-title">{{ e.title }}</h3>
+            <a class="exp-org" href="#">{{ e.org }} <span class="exp-arrow">→</span></a>
+            <p class="exp-desc">{{ e.description }}</p>
+            <a class="exp-cert" href="#"><strong>Certificates</strong> <span class="exp-arrow">→</span></a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-head"><span class="section-dot"></span>
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p class="section-lead">Let's drink some coffee and get to know each other better.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="contact-eyebrow">Let's get in touch</span>
+          <p class="contact-desc">Tentu saja! Kirimkan pesan dan saya akan membalas semampu mungkin.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-icon">✉</span>
+              <div class="contact-item-text">
+                <strong class="contact-label">Email</strong>
+                <p class="contact-value">{{ profile.email }}</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">☏</span>
+              <div class="contact-item-text">
+                <strong class="contact-label">Phone</strong>
+                <p class="contact-value">{{ profile.phone }}</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <div class="contact-item-text">
+                <strong class="contact-label">Location</strong>
+                <p class="contact-value">{{ profile.location }}</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💼</span>
+              <div class="contact-item-text">
+                <strong class="contact-label">Status</strong>
+                <p class="contact-value">Open to freelance</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" action="{{ url_for('contact') }}" method="post">
+          <div class="form-row">
+            <input name="name" type="text" placeholder="Your name" required/>
+            <input name="email" type="email" placeholder="Your email" required/>
+          </div>
+          <textarea name="message" placeholder="Your message" rows="5" required></textarea>
+          <button class="btn btn-block" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div class="footer-logo">BAL <span>{{ profile.name }}</span></div>
+    <p class="footer-copy">© 2026 {{ profile.name }} · Built with ♥ · Open to freelance</p>
+    <p class="footer-admin"><a href="{{ url_for('login') }}">Admin</a></p>
+  </div>
+</footer>
+
+<!-- Login modal -->
+<div class="login-modal" id="login-modal" aria-hidden="true">
+  <div class="login-modal-backdrop" data-close-login></div>
+  <div class="login-modal-card" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <button class="login-modal-close" type="button" data-close-login aria-label="Tutup">&times;</button>
+    <p class="sub">// Admin</p>
+    <h2 id="login-modal-title">Masuk ke dasbor</h2>
+    <form id="login-form" method="post" action="{{ url_for('login') }}">
+      <label for="login-username">Username</label>
+      <input id="login-username" name="username" type="text" autocomplete="username" required/>
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required/>
+      <p class="login-error" id="login-error" role="alert"></p>
+      <button class="btn btn-block" type="submit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

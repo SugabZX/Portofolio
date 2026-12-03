@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0a0a0c"/>
+<title>Dasbor Admin — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"/>
+<style>
+  body{padding:32px 20px 80px}
+  .admin-wrap{max-width:1180px;margin:0 auto}
+  .admin-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+  .admin-head h1{font-family:var(--font-heading);font-size:28px;margin:0;color:var(--ink)}
+  .admin-head .sub{font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--primary)}
+  .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .admin-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
+  .admin-section > header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .admin-section h2{font-family:var(--font-heading);font-size:19px;margin:0;color:var(--ink)}
+  .admin-section .count{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-family:var(--font-mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid rgba(38,38,48,.6);color:var(--ink);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.actions{white-space:nowrap;text-align:right}
+  .btn-sm{padding:7px 12px;font-size:13px;border-radius:8px}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);text-decoration:none;display:inline-block}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--primary)}
+  .btn-danger{background:rgba(255,68,68,.12);border:1px solid rgba(255,68,68,.4);color:#ff8a8a}
+  .btn-danger:hover{background:rgba(255,68,68,.22)}
+  .empty{color:var(--muted);font-size:14px;padding:8px 0}
+  .flash{margin-bottom:18px;padding:11px 16px;border-radius:10px;font-size:14px}
+  .flash.error{background:rgba(255,68,68,.12);border:1px solid rgba(255,68,68,.4);color:#ff8a8a}
+  .flash.success{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.35);color:#7dffb8}
+  .table-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="admin-head">
+    <div>
+      <div class="sub">// Dasbor Admin</div>
+      <h1>Kelola Portofolio</h1>
+    </div>
+    <div class="admin-actions">
+      <a class="btn btn-sm" href="{{ url_for('admin_profile') }}">Edit Profil</a>
+      <a class="btn btn-sm btn-ghost" href="{{ url_for('index') }}">Lihat Situs</a>
+      <a class="btn btn-sm btn-ghost" href="{{ url_for('logout') }}">Keluar</a>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, msg in messages %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% set labels = {
+       'about_cards': 'Kartu About',
+       'stats': 'Statistik',
+       'skills': 'Skills',
+       'projects': 'Proyek',
+       'services': 'Layanan',
+       'experiences': 'Pengalaman'
+  } %}
+  {% set fields = {
+       'about_cards': ['icon','title','description'],
+       'stats': ['value','label'],
+       'skills': ['name','percent','level','years'],
+       'projects': ['title','tag','year','badge'],
+       'services': ['icon','title','description'],
+       'experiences': ['type','title','org','year']
+  } %}
+
+  {% for kind, rows in tables.items() %}
+  <section class="admin-section">
+    <header>
+      <h2>{{ labels.get(kind, kind) }}</h2>
+      <div>
+        <span class="count">{{ rows|length }} data</span>
+        <a class="btn btn-sm" href="{{ url_for('admin_create', kind=kind) }}">+ Tambah</a>
+      </div>
+    </header>
+    {% if rows %}
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            {% for f in fields.get(kind, []) %}<th>{{ f }}</th>{% endfor %}
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            {% for f in fields.get(kind, []) %}
+              <td>{{ row[f] if row[f] is not none else '' }}</td>
+            {% endfor %}
+            <td class="actions">
+              <a class="btn btn-sm btn-ghost" href="{{ url_for('admin_edit', kind=kind, item_id=row.id) }}">Edit</a>
+              <form method="post" action="{{ url_for('admin_delete', kind=kind, item_id=row.id) }}" style="display:inline" onsubmit="return confirm('Hapus data ini?');">
+                <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="empty">Belum ada data. Klik "+ Tambah".</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+</body>
+</html>

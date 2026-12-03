@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0a0a0c"/>
+<title>Admin — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"/>
+<style>
+  body{display:grid;place-items:center;min-height:100vh;padding:24px}
+  .login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 32px;box-shadow:var(--shadow)}
+  .login-card h1{font-family:var(--font-heading);font-size:24px;margin:0 0 6px;color:var(--ink)}
+  .login-card p.sub{font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin:0 0 24px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0d12;color:var(--ink);font-family:var(--font-sans);font-size:15px}
+  .field input:focus{outline:none;border-color:var(--primary)}
+  .flash{margin-bottom:14px;padding:10px 14px;border-radius:10px;font-size:14px}
+  .flash.error{background:rgba(255,68,68,.12);border:1px solid rgba(255,68,68,.4);color:#ff8a8a}
+  .flash.success{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.35);color:#7dffb8}
+  .login-link{display:inline-block;margin-top:18px;font-size:14px;color:var(--muted);text-decoration:none}
+  .login-link:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+  <div class="login-card">
+    <p class="sub">// Admin</p>
+    <h1>Masuk Dasbor</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    <form method="post">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required/>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required/>
+      </div>
+      <button class="btn btn-block" type="submit">Masuk</button>
+    </form>
+    <a class="login-link" href="{{ url_for('index') }}">&larr; Kembali ke situs</a>
+  </div>
+</body>
+</html>

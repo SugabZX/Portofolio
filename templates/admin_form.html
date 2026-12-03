@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0a0a0c"/>
+<title>{{ 'Edit' if item else 'Tambah' }} — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"/>
+<style>
+  body{padding:32px 20px 80px}
+  .form-wrap{max-width:640px;margin:0 auto}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .form-card h1{font-family:var(--font-heading);font-size:22px;margin:0 0 4px;color:var(--ink)}
+  .form-card .sub{font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin:0 0 22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea,.field select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0d12;color:var(--ink);font-family:var(--font-sans);font-size:15px}
+  .field textarea{resize:vertical;min-height:90px}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--primary)}
+  .flash{margin-bottom:14px;padding:10px 14px;border-radius:10px;font-size:14px}
+  .flash.error{background:rgba(255,68,68,.12);border:1px solid rgba(255,68,68,.4);color:#ff8a8a}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);text-decoration:none;display:inline-block}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--primary)}
+  .form-actions{display:flex;gap:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="form-wrap">
+  <div class="form-card">
+    <p class="sub">// {{ kind }}</p>
+    <h1>{{ 'Edit Data' if item else 'Tambah Data' }}</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      {% for field, ftype, label in fields %}
+      <div class="field">
+        <label for="{{ field }}">{{ label }}</label>
+        {% if ftype == 'textarea' %}
+          <textarea id="{{ field }}" name="{{ field }}">{{ item[field] if item and item[field] is not none else '' }}</textarea>
+        {% elif ftype == 'select' %}
+          <select id="{{ field }}" name="{{ field }}">
+            {% for opt in ['work','education','course'] %}
+            <option value="{{ opt }}" {% if item and item['type'] == opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input id="{{ field }}" name="{{ field }}" type="{{ ftype }}"
+                 value="{{ item[field] if item and item[field] is not none else '' }}"
+                 {% if field == 'percent' %}min="0" max="100"{% endif %}/>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="form-actions">
+        <button class="btn" type="submit">Simpan</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin') }}">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
