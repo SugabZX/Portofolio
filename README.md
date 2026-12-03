@@ -118,14 +118,6 @@ Buka browser:
 Database `instance/portfolio.db` dibuat otomatis saat pertama kali dijalankan,
  lengkap dengan data awal (profil, skill, proyek, pengalaman, dll).
 
-### Kredensial Admin bawaan
-
-| Username | Password |
-|----------|----------|
-| `admin`  | `admin123` |
-
----
-
 ## 5. Fitur CRUD
 
 Seluruh data dikelola dari `/admin` dengan validasi di server:
